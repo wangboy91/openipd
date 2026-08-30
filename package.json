@@ -32,11 +32,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wangboy91/ipd-skills.git"
+    "url": "git+https://github.com/wangboy91/openipd.git"
   },
-  "homepage": "https://github.com/wangboy91/ipd-skills#readme",
+  "homepage": "https://github.com/wangboy91/openipd#readme",
   "bugs": {
-    "url": "https://github.com/wangboy91/ipd-skills/issues"
+    "url": "https://github.com/wangboy91/openipd/issues"
   },
   "license": "MIT",
   "author": "OpenIPD Contributors"

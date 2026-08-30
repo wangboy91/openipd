@@ -3,7 +3,6 @@
 **面向通用软件公司的 IPD（集成产品开发）研发流程 AI 技能包 + CLI 工具** —— 从项目立项到发布管理，覆盖研发全生命周期。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![npm](https://img.shields.io/badge/npm-openipd-red)](https://www.npmjs.com/package/openipd)
 
 OpenIPD 把完整的 IPD 方法论打包成 7 个交互式 Agent 技能（项目立项 → 概要设计 → 详细设计 → 架构设计 → 一页纸设计 → 测试方案 → 发布管理），并附带一个零依赖的 CLI：安装技能、脚手架项目文档目录、校验各阶段交付物完整性。
 
@@ -13,8 +12,14 @@ OpenIPD 把完整的 IPD 方法论打包成 7 个交互式 Agent 技能（项目
 
 ## 快速开始
 
+直接从 GitHub 安装（尚未发布到 npm）：
+
 ```bash
 # 在你的项目中安装技能（创建 .claude/skills/openipd-*，并更新 AGENTS.md）
+npx github:wangboy91/openipd init
+
+# 或者安装为项目依赖
+npm install -D github:wangboy91/openipd
 npx openipd init
 
 # 为项目脚手架创建各阶段文档目录
@@ -23,6 +28,8 @@ npx openipd create 我的项目
 # 校验各阶段交付物完整性
 npx openipd validate 我的项目
 ```
+
+> 需要 Node.js >= 18 和 git。也可以直接克隆仓库后运行 `node bin/openipd.js <命令>`，CLI 零依赖。
 
 然后直接和你的智能体对话：
 
@@ -78,7 +85,7 @@ your-project/
 
 ## 参与贡献
 
-欢迎提 Issue 和 PR：[wangboy91/ipd-skills](https://github.com/wangboy91/ipd-skills)
+欢迎提 Issue 和 PR：[wangboy91/openipd](https://github.com/wangboy91/openipd)
 
 ## 许可证
 

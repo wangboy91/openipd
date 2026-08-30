@@ -30,7 +30,7 @@ Usage:
 
 Lifecycle: 概念(CDCP) -> 计划(PDCP) -> 开发(ADCP) -> 验证(GA) -> 发布(GA)
 
-Docs: https://github.com/wangboy91/ipd-skills
+Docs: https://github.com/wangboy91/openipd
 `;
 
 function fail(msg) {
