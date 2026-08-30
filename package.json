@@ -1,0 +1,43 @@
+{
+  "name": "openipd",
+  "version": "0.1.0",
+  "description": "OpenIPD - IPD (Integrated Product Development) R&D lifecycle skills & CLI for AI coding agents, from project initiation to release.",
+  "type": "module",
+  "bin": {
+    "openipd": "bin/openipd.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "skills/",
+    "docs/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "ipd",
+    "openipd",
+    "claude",
+    "claude-code",
+    "skills",
+    "ai-agents",
+    "spec-driven-development",
+    "rd-process",
+    "workflow",
+    "chinese"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangboy91/ipd-skills.git"
+  },
+  "homepage": "https://github.com/wangboy91/ipd-skills#readme",
+  "bugs": {
+    "url": "https://github.com/wangboy91/ipd-skills/issues"
+  },
+  "license": "MIT",
+  "author": "OpenIPD Contributors"
+}
