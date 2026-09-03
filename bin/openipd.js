@@ -20,13 +20,26 @@ OpenIPD v${pkg.version} - Integrated Product Development (IPD) skills & workflow
 for AI coding agents (Claude Code, Cursor, ...).
 
 Usage:
-  openipd init [--path <dir>] [--force]   Install OpenIPD skills into .claude/skills/
-                                          and register the workflow in AGENTS.md / CLAUDE.md
-  openipd list                            List the 7 phase skills & decision checkpoints
+  openipd init [--agent <ids>] [--path <dir>] [--force]
+                                          Install OpenIPD skills for the selected agent
+                                          tools (interactive picker when --agent is omitted)
+                                          and register the workflow in AGENTS.md
+  openipd list                            List the 8 phase skills & decision checkpoints
   openipd create <项目名>                  Scaffold output/projects/<项目名>/ phase folders
   openipd validate [项目名]                Check phase deliverable completeness
   openipd help | --help | -h              Show this help
   openipd --version | -v                  Show version
+
+Agents (--agent, comma-separated or repeatable):
+  claude    Claude Code           -> .claude/skills/
+  codex     Codex (OpenAI)        -> .agents/skills/
+  cursor    Cursor                -> .agents/skills/
+  gemini    Gemini CLI            -> .agents/skills/
+  vscode    VS Code / Copilot     -> .agents/skills/
+  cline     Cline                 -> .clinerules/
+  windsurf  Windsurf              -> .windsurf/rules/
+  trae      Trae                  -> .trae/rules/
+  all       all of the above
 
 Lifecycle: 概念(CDCP) -> 计划(PDCP) -> 开发(ADCP) -> 验证(GA) -> 发布(GA)
 
@@ -43,6 +56,7 @@ const [, , command, ...rest] = process.argv;
 // Extract flags and positional args from the remainder.
 const flags = new Set();
 const args = [];
+const agents = [];
 let targetDir;
 for (let i = 0; i < rest.length; i++) {
   const item = rest[i];
@@ -50,6 +64,8 @@ for (let i = 0; i < rest.length; i++) {
   else if (item === '--help' || item === '-h') flags.add('help');
   else if (item === '--path' || item === '-C') targetDir = rest[++i];
   else if (item.startsWith('--path=')) targetDir = item.slice(7);
+  else if (item === '--agent' || item === '-a') agents.push(...rest[++i].split(','));
+  else if (item.startsWith('--agent=')) agents.push(...item.slice(8).split(','));
   else args.push(item);
 }
 
@@ -66,7 +82,10 @@ switch (command) {
     console.log(pkg.version);
     break;
   case 'init':
-    cmdInit(targetDir ? path.resolve(targetDir) : process.cwd(), { force: flags.has('force') });
+    cmdInit(targetDir ? path.resolve(targetDir) : process.cwd(), {
+      force: flags.has('force'),
+      agents: agents.length > 0 ? [...new Set(agents.map((a) => a.trim()).filter(Boolean))] : undefined,
+    }).catch((err) => fail(err.message));
     break;
   case 'list':
   case 'ls':
