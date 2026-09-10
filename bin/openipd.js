@@ -24,7 +24,7 @@ Usage:
                                           Install OpenIPD skills for the selected agent
                                           tools (interactive picker when --agent is omitted)
                                           and register the workflow in AGENTS.md
-  openipd list                            List the 8 phase skills & decision checkpoints
+  openipd list                            List the 9 phase skills & decision checkpoints
   openipd create <项目名>                  Scaffold output/projects/<项目名>/ phase folders
   openipd validate [项目名]                Check phase deliverable completeness
   openipd help | --help | -h              Show this help

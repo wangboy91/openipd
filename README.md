@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-OpenIPD packages the complete IPD methodology into 8 interactive agent skills (Project Initiation -> Preliminary Design -> Detailed Design -> Architecture Design -> One-Page Design -> Test Plan -> Release Management -> Requirement Change), plus a zero-dependency CLI that installs the skills, scaffolds per-stage document directories, and validates deliverable completeness.
+OpenIPD packages the complete IPD methodology into 9 interactive agent skills (Project Initiation -> Preliminary Design -> Detailed Design -> Architecture Design -> One-Page Design -> Test Plan -> Test Case Design -> Release Management -> Requirement Change), plus a zero-dependency CLI that installs the skills, scaffolds per-stage document directories, and validates deliverable completeness.
 
 Works with **Claude Code**, **Codex**, **Cursor**, **Gemini CLI**, **VS Code / Copilot**, **Cline**, **Windsurf** and **Trae** -- `openipd init` lets you pick which ones you use.
 
@@ -76,8 +76,9 @@ Concept --> Plan --> Develop --> Verify --> Launch --> Lifecycle
 | `openipd-architecture-design` | Develop | ADCP | 04-architecture/架构设计文档.md |
 | `openipd-onepage-design` | Develop | ADCP | 05-onepage/{module}_一页纸设计.md |
 | `openipd-test-plan` | Verify | GA | 06-test-plan/测试方案文档.md |
-| `openipd-release-management` | Launch | GA | 07-release/发布计划文档.md |
-| `openipd-requirement-change` | Lifecycle | Change Review | 08-需求变更/{变更编号}_{变更名称}_需求变更文档.md |
+| `openipd-test-case-design` | Verify | GA | 07-test-cases/测试用例文档.md |
+| `openipd-release-management` | Launch | GA | 08-release/发布计划文档.md |
+| `openipd-requirement-change` | Lifecycle | Change Review | 09-需求变更/{变更编号}_{变更名称}_需求变更文档.md |
 
 Each skill = an interactive guided workflow (requirements -> design -> review checklist) + document templates + review criteria. Every stage ends with a decision checkpoint (CDCP / PDCP / ADCP / GA); you move on to the next stage only after passing it. Requirement changes can be raised at any stage: the change skill walks through intake -> classification (urgent / major / minor) -> impact assessment (scope / schedule / cost / quality / risk) -> review decision -> implementation -> verification, with every change registered in the change log.
 
@@ -88,7 +89,7 @@ openipd init [--agent <ids>] [--path <dir>] [--force]
                                         Install skills for the selected agent tools
                                         (interactive picker when --agent is omitted)
                                         and append the workflow guide to AGENTS.md
-openipd list                            List the 7 stage skills and their decision checkpoints
+openipd list                            List the 9 stage skills and their decision checkpoints
 openipd create <project> [--path <dir>] Scaffold output/projects/<project>/ with per-stage directories
 openipd validate [project] [--path <dir>] Validate deliverables: produced / missing / not started + unchecked review items count
 ```
@@ -103,7 +104,7 @@ your-project/
 ├── .agents/skills/openipd-*/       # shared skills dir for Codex / Cursor / Gemini / VS Code
 ├── .clinerules/openipd-*.md        # rule files for Cline / Windsurf / Trae (if selected)
 ├── AGENTS.md                       # OpenIPD workflow guide, appended automatically
-└── output/projects/<project>/      # stage documents, 01-initiation ... 07-release
+└── output/projects/<project>/      # stage documents, 01-initiation ... 08-release
 ```
 
 ## Documentation

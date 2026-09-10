@@ -7,7 +7,7 @@ license: MIT
 platforms: [linux, macos, windows]
 metadata:
   tags: [OpenIPD, 测试方案, 测试计划, 测试策略]
-  related_skills: [openipd-onepage-design, openipd-release-management]
+  related_skills: [openipd-onepage-design, openipd-test-case-design, openipd-release-management]
   phase: verify
   decision_point: GA
 ---

@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-OpenIPD 把完整的 IPD 方法论打包成 8 个交互式 Agent 技能（项目立项 → 概要设计 → 详细设计 → 架构设计 → 一页纸设计 → 测试方案 → 发布管理 → 需求变更），并附带一个零依赖的 CLI：安装技能、脚手架项目文档目录、校验各阶段交付物完整性。
+OpenIPD 把完整的 IPD 方法论打包成 9 个交互式 Agent 技能（项目立项 → 概要设计 → 详细设计 → 架构设计 → 一页纸设计 → 测试方案 → 测试用例设计 → 发布管理 → 需求变更），并附带一个零依赖的 CLI：安装技能、脚手架项目文档目录、校验各阶段交付物完整性。
 
 适配 **Claude Code**、**Codex**、**Cursor**、**Gemini CLI**、**VS Code / Copilot**、**Cline**、**Windsurf**、**Trae** —— `openipd init` 时可选择你使用的工具。
 
@@ -75,8 +75,9 @@ npx openipd validate 我的项目
 | `openipd-architecture-design` | 开发 | ADCP | 04-架构设计/架构设计文档.md |
 | `openipd-onepage-design` | 开发 | ADCP | 05-一页纸/{模块名}_一页纸设计.md |
 | `openipd-test-plan` | 验证 | GA | 06-测试方案/测试方案文档.md |
-| `openipd-release-management` | 发布 | GA | 07-发布/发布计划文档.md |
-| `openipd-requirement-change` | 生命周期 | 变更评审 | 08-需求变更/{变更编号}_{变更名称}_需求变更文档.md |
+| `openipd-test-case-design` | 验证 | GA | 07-测试用例/测试用例文档.md |
+| `openipd-release-management` | 发布 | GA | 08-发布/发布计划文档.md |
+| `openipd-requirement-change` | 生命周期 | 变更评审 | 09-需求变更/{变更编号}_{变更名称}_需求变更文档.md |
 
 每个技能 = 一套交互式引导流程（需求梳理 → 方案设计 → 评审检查清单）+ 文档模板 + 评审标准。每个阶段结束都有决策评审点（CDCP / PDCP / ADCP / GA），通过后才进入下一阶段。需求变更在任意阶段都可发起：变更技能引导完成 受理 → 定级（紧急/重大/一般）→ 影响评估（范围/进度/成本/质量/风险）→ 评审决策 → 实施 → 验证关闭，每次变更登记留痕。
 
@@ -86,7 +87,7 @@ npx openipd validate 我的项目
 openipd init [--agent <ids>] [--path <dir>] [--force]
                                         为所选智能体工具安装技能（省略 --agent 时交互选择），
                                         并把工作流说明写入 AGENTS.md
-openipd list                            列出 7 个阶段技能与决策评审点
+openipd list                            列出 9 个阶段技能与决策评审点
 openipd create <项目名> [--path <dir>]   脚手架创建 output/projects/<项目名>/ 各阶段目录
 openipd validate [项目名] [--path <dir>] 校验交付物：已产出 / 缺失 / 未开始 + 评审项未勾选统计
 ```
@@ -101,7 +102,7 @@ your-project/
 ├── .agents/skills/openipd-*/       # Codex / Cursor / Gemini / VS Code 共用的技能目录
 ├── .clinerules/openipd-*.md        # Cline / Windsurf / Trae 的规则文件（若勾选）
 ├── AGENTS.md                       # 自动追加的 OpenIPD 工作流说明
-└── output/projects/<项目名>/        # 阶段文档，01-立项 ... 07-发布
+└── output/projects/<项目名>/        # 阶段文档，01-立项 ... 08-发布
 ```
 
 ## 文档

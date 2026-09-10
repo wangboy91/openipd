@@ -46,7 +46,8 @@ output/projects/<project>/
 ├── 04-架构设计/    架构设计文档.md            (ADCP)
 ├── 05-一页纸/      {模块名}_一页纸设计.md     (ADCP, per module)
 ├── 06-测试方案/    测试方案文档.md            (GA)
-└── 07-发布/        发布计划文档.md            (GA)
+├── 07-测试用例/    测试用例文档.md            (GA)
+└── 08-发布/        发布计划文档.md            (GA)
 ```
 
 ## Decision Checkpoints
