@@ -21,6 +21,11 @@ npx github:wangboy91/openipd init
 # 非交互 / CI 场景：显式指定工具（逗号分隔或重复传参）
 npx github:wangboy91/openipd init --agent claude,cursor
 
+# 共享安装：技能只装一份到 .agents/skills/，任何遵循 Agent Skills
+# 标准的智能体都能使用——无需按工具枚举
+npx github:wangboy91/openipd init --agent shared
+npx github:wangboy91/openipd init --agent shared,claude   # 再加 Claude Code 独立一份
+
 # 或者安装为项目依赖
 npm install -D github:wangboy91/openipd
 npx openipd init
@@ -48,6 +53,7 @@ npx openipd validate 我的项目
 
 | `--agent` 取值 | 工具 | 安装位置 | 格式 |
 |------|------|---------|------|
+| `shared` | 任何遵循 Agent Skills 标准的智能体 | `.agents/skills/` | SKILL.md 技能目录 |
 | `claude` | Claude Code | `.claude/skills/` | SKILL.md 技能目录 |
 | `codex` | Codex (OpenAI) | `.agents/skills/` | SKILL.md 技能目录 |
 | `cursor` | Cursor | `.agents/skills/` | SKILL.md 技能目录 |
@@ -58,7 +64,7 @@ npx openipd validate 我的项目
 | `trae` | Trae | `.trae/rules/` | 规则文件 |
 | `all` | 以上全部 | - | - |
 
-`.agents/skills/` 是 Agent Skills 标准的通用共享目录，Codex、Cursor、Gemini CLI、VS Code Copilot 都会读取——勾选它们的任意组合，技能都只在该目录安装一份。Claude Code 只读取 `.claude/skills/`，因此单独保留一份。无论选了什么，AGENTS.md 都会追加 OpenIPD 工作流说明。
+`shared` 是推荐的安装方式：技能只装一份到 `.agents/skills/`，当下和未来任何遵循 [Agent Skills](https://agentskills.io) 标准的智能体都能直接使用，不必按工具枚举。Claude Code 只读取 `.claude/skills/`，所以它在你工具之列时请与 `claude` 同选。`codex` / `cursor` / `gemini` / `vscode` 各 id 保留为便捷别名，与 `shared` 效果相同——任意组合勾选，共享目录都只装一份。
 
 ## 流程全景
 

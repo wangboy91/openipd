@@ -31,15 +31,20 @@ Usage:
   openipd --version | -v                  Show version
 
 Agents (--agent, comma-separated or repeatable):
-  claude    Claude Code           -> .claude/skills/
-  codex     Codex (OpenAI)        -> .agents/skills/
-  cursor    Cursor                -> .agents/skills/
-  gemini    Gemini CLI            -> .agents/skills/
-  vscode    VS Code / Copilot     -> .agents/skills/
-  cline     Cline                 -> .clinerules/
-  windsurf  Windsurf              -> .windsurf/rules/
-  trae      Trae                  -> .trae/rules/
+  shared    Shared .agents/skills  -> .agents/skills/
+            (任何遵循 Agent Skills 标准的智能体)
+  claude    Claude Code            -> .claude/skills/
+  codex     Codex (OpenAI)         -> .agents/skills/
+  cursor    Cursor                 -> .agents/skills/
+  gemini    Gemini CLI             -> .agents/skills/
+  vscode    VS Code / Copilot      -> .agents/skills/
+  cline     Cline                  -> .clinerules/
+  windsurf  Windsurf               -> .windsurf/rules/
+  trae      Trae                   -> .trae/rules/
   all       all of the above
+
+Note: Claude Code only reads .claude/skills/, so pair 'shared' with 'claude'
+(e.g. --agent shared,claude) when Claude Code is among your tools.
 
 Lifecycle: 概念(CDCP) -> 计划(PDCP) -> 开发(ADCP) -> 验证(GA) -> 发布(GA)
 

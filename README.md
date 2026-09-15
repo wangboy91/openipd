@@ -22,6 +22,11 @@ npx github:wangboy91/openipd init
 # Non-interactive / CI: pick agents explicitly (comma-separated or repeatable)
 npx github:wangboy91/openipd init --agent claude,cursor
 
+# Shared install: one copy in .agents/skills/ for any agent that follows
+# the Agent Skills standard -- no per-tool enumeration needed
+npx github:wangboy91/openipd init --agent shared
+npx github:wangboy91/openipd init --agent shared,claude   # + Claude Code's own copy
+
 # Or add it to your project
 npm install -D github:wangboy91/openipd
 npx openipd init
@@ -49,6 +54,7 @@ Skills follow the open [Agent Skills](https://agentskills.io) standard (SKILL.md
 
 | `--agent` value | Tool | Install location | Format |
 |-----------------|------|------------------|--------|
+| `shared` | any Agent Skills standard agent | `.agents/skills/` | SKILL.md folders |
 | `claude` | Claude Code | `.claude/skills/` | SKILL.md folders |
 | `codex` | Codex (OpenAI) | `.agents/skills/` | SKILL.md folders |
 | `cursor` | Cursor | `.agents/skills/` | SKILL.md folders |
@@ -59,7 +65,7 @@ Skills follow the open [Agent Skills](https://agentskills.io) standard (SKILL.md
 | `trae` | Trae | `.trae/rules/` | rule files |
 | `all` | all of the above | - | - |
 
-`.agents/skills/` is the shared location of the Agent Skills standard, read by Codex, Cursor, Gemini CLI and VS Code Copilot alike -- selecting any combination of them installs the skills there exactly once. Claude Code only reads `.claude/skills/`, so it keeps its own copy. An `AGENTS.md` workflow section is added for every selection.
+`shared` is the recommended way to install: one copy in `.agents/skills/`, usable by every agent that follows the [Agent Skills](https://agentskills.io) standard, present and future -- no need to enumerate tools. Claude Code only reads `.claude/skills/`, so pair `shared` with `claude` when it is among your tools. The individual `codex` / `cursor` / `gemini` / `vscode` ids remain as convenience aliases and install to the same shared directory exactly once, whatever combination you pick.
 
 ## Process Overview
 

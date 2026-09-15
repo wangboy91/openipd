@@ -1,10 +1,13 @@
 {
   "name": "openipd",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "OpenIPD - IPD (Integrated Product Development) R&D lifecycle skills & CLI for AI coding agents, from project initiation to release.",
   "type": "module",
   "bin": {
     "openipd": "bin/openipd.js"
+  },
+  "scripts": {
+    "test": "node --test"
   },
   "engines": {
     "node": ">=18"
